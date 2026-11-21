@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" class="js locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nest Group New Year Party · Your invitation</title>
+<meta name="description" content="You are invited to the Nest Group New Year Party.">
+<meta name="robots" content="noindex, nofollow"><!-- unlisted: keeps the page out of Google and other search engines -->
+<meta name="theme-color" content="#070c22">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Nest Group New Year Party">
+<meta property="og:description" content="An invitation is waiting for you. Tap to open.">
+<meta property="og:type" content="website">
+<!-- Where the invitation lives online. Chat apps need these two as full addresses;
+     if the folder on nest.mn is ever renamed, change "newyear" in both. -->
+<meta property="og:url" content="https://nest.mn/newyear/">
+<meta property="og:image" content="https://nest.mn/newyear/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A midnight blue envelope closed with a gold Nest Group wax seal, reading: You are invited.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/pinyon-script-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/josefin-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="invite.css?v=1">
+<noscript><style>
+  /* without scripts: no envelope, everything visible, page scrolls */
+  .opener, .sound { display: none; }
+  html, body { overflow: auto !important; height: auto !important; }
+  [data-o], [data-r] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .program::before { transform: none !important; }
+</style></noscript>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- The sealed envelope. Tapping it breaks the seal and folds the four flaps away. -->
+<div class="opener" id="opener">
+  <div class="opener-back"></div>
+
+  <div class="flaps">
+  <div class="flap bottom">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="g-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1331"/><stop offset="1" stop-color="#162452"/></linearGradient></defs>
+      <polygon points="0,100 100,100 50,50" fill="url(#g-bottom)"/>
+      <g class="rays" data-to="bottom"></g>
+      <polyline class="edge" points="0,100 50,50 100,100"/>
+      <polyline class="edge thin" points="3,100 50,53 97,100"/>
+    </svg>
+    <span class="seal-piece down"><span class="seal-half"><span class="wax"><i class="mark hi"></i><i class="mark lo"></i></span></span></span>
+    <p class="env-for script foil" id="envFor">For you</p>
+    <p class="env-hint caps">Tap the seal to open</p>
+  </div>
+
+  <div class="flap left">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="g-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18275a"/><stop offset="1" stop-color="#0d1738"/></linearGradient></defs>
+      <polygon points="0,0 50,50 0,100" fill="url(#g-left)"/>
+      <g class="rays" data-to="left"></g>
+      <polyline class="edge thin" points="0,3 47,50 0,97"/>
+    </svg>
+  </div>
+
+  <div class="flap right">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="g-right" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#18275a"/><stop offset="1" stop-color="#0d1738"/></linearGradient></defs>
+      <polygon points="100,0 50,50 100,100" fill="url(#g-right)"/>
+      <g class="rays" data-to="right"></g>
+      <polyline class="edge thin" points="100,3 53,50 100,97"/>
+    </svg>
+  </div>
+
+  <div class="flap top">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="g-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2f66"/><stop offset="1" stop-color="#101b41"/></linearGradient></defs>
+      <polygon points="0,0 100,0 50,50" fill="url(#g-top)"/>
+      <g class="rays" data-to="top"></g>
+      <polyline class="edge" points="0,0 50,50 100,0"/>
+      <polyline class="edge thin" points="3,0 50,47 97,0"/>
+    </svg>
+    <span class="seal-piece up"><span class="seal-half"><span class="wax"><i class="mark hi"></i><i class="mark lo"></i></span></span></span>
+    <p class="env-host foil" data-f="host">Nest Group</p>
+  </div>
+  </div>
+
+  <!-- invisible tap target over the seal; it also carries the pulse ring and resting shadow -->
+  <button class="seal" id="seal" type="button" aria-label="Open your invitation"></button>
+</div>
+
+<main>
+  <header class="sec hero" id="top">
+    <div class="arch">
+      <span class="mark crest" role="img" aria-label="Nest Group logo" data-o></span>
+      <p class="say caps" data-o>Dear</p>
+      <p class="guest script foil" id="guest" data-o>Guest</p>
+      <p class="say caps" data-o>you are cordially invited to the</p>
+      <h1 data-o>
+        <span class="host foil" data-f="host">Nest Group</span>
+        <span class="what caps" data-f="title">New Year Party</span>
+      </h1>
+      <p class="yearline" data-o data-f="year">2027</p>
+      <p class="when" data-o>
+        <span class="caps" data-f="date"></span>
+        <span class="note" data-f="time"></span>
+      </p>
+      <p class="where" data-o data-f="venueName"></p>
+    </div>
+    <a class="cue" href="#countdown" aria-label="Scroll to the details" data-o><i></i></a>
+  </header>
+
+  <section class="sec count" id="countdown">
+    <span class="ghost" aria-hidden="true" data-f="year">2027</span>
+    <h2 class="title foil" data-r>Counting down</h2>
+    <div class="clock" id="clock" data-r>
+      <div><b data-c="d">00</b><span class="caps">Days</span></div>
+      <div><b data-c="h">00</b><span class="caps">Hours</span></div>
+      <div><b data-c="m">00</b><span class="caps">Minutes</span></div>
+      <div><b data-c="s">00</b><span class="caps">Seconds</span></div>
+    </div>
+    <p class="note" data-r><span data-f="date"></span><br><span data-f="time"></span></p>
+    <button class="btn" id="ics" type="button" data-r>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="1"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>
+      Add to calendar
+    </button>
+  </section>
+
+  <section class="sec" id="evening">
+    <h2 class="title foil" data-r>The Evening</h2>
+    <ol class="program" id="program"></ol>
+  </section>
+
+  <section class="sec" id="dress">
+    <h2 class="title foil" data-r>Dress Code</h2>
+    <p class="lead" data-r data-f="dressCode"></p>
+    <ul class="swatches caps">
+      <li data-r><i style="--c: #14225a"></i>Midnight</li>
+      <li data-r><i style="--c: #0a0a0d"></i>Black</li>
+      <li data-r><i style="--c: linear-gradient(135deg, #a17a31, #fdf3cb 45%, #caa456)"></i>Gold</li>
+      <li data-r><i style="--c: #ecdfc2"></i>Ivory</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="venue">
+    <h2 class="title foil" data-r>The Venue</h2>
+    <div class="plaque" data-r>
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <p class="vname" data-f="venueName"></p>
+      <p class="vaddr" data-f="venueAddress"></p>
+      <a class="btn" id="maps" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.5-5.2 5.5-9.6a5.5 5.5 0 0 0-11 0C4.500 12.800 10 18 10 18z"/><circle cx="10" cy="8.300" r="2"/></svg>
+        Open in Maps
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="rsvp">
+    <h2 class="title foil" data-r>Will you join us?</h2>
+    <p class="lead" data-r>Kindly reply by <span data-f="rsvpBy"></span>.</p>
+    <div class="replies" data-r>
+      <a class="btn solid" id="yes">I'll be there</a>
+      <a class="btn" id="no">Can't make it</a>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <span class="mark crest" aria-hidden="true"></span>
+  <p class="sign foil">See you at midnight</p>
+  <p class="caps"><span data-f="host">Nest Group</span> &middot; <span data-f="title">New Year Party</span> &middot; <span data-f="year">2027</span></p>
+</footer>
+
+<button class="sound" id="sound" type="button" aria-label="Play music" data-on="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4H4z"/>
+    <g class="on"><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18.200 6.500a7.800 7.800 0 0 1 0 11"/></g>
+    <g class="off"><path d="M16 9.700l4.600 4.600M20.600 9.700L16 14.300"/></g>
+  </svg>
+</button>
+
+<script src="details.js?v=1"></script>
+<script src="invite.js?v=1"></script>
+</body>
+</html>

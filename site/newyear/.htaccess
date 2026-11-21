@@ -1,0 +1,7 @@
+# Nest Group New Year Party invitation: an unlisted page.
+# pack.py copies this file into the upload folder as ".htaccess".
+# It only adds one header, so the page and its files (music, pictures)
+# never appear in search results. The site's own rules still apply.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noimageindex"
+</IfModule>
