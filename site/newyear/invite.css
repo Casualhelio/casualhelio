@@ -274,10 +274,13 @@ ol, ul { list-style: none; }
 .seal-half { position: absolute; inset: 0; }
 /* one jagged crack shared by both pieces; the upper piece runs a hair past it so no seam shows while sealed */
 .seal-piece.up .seal-half {
-  clip-path: polygon(0 0, 100% 0, 100% 52.5%, 88% 49.5%, 76% 53.5%, 63% 48.5%, 50% 55.5%, 37% 49.5%, 24% 54.5%, 12% 48.5%, 0 51.5%);
+  clip-path: polygon(0 0, 100% 0, 100% 51%, 88% 53.5%, 76% 49%, 63% 53.5%, 50% 47.5%, 37% 53%, 24% 49%, 12% 54.5%, 0 51.5%);
 }
 .seal-piece.down .seal-half {
-  clip-path: polygon(0 50%, 12% 47%, 24% 53%, 37% 48%, 50% 54%, 63% 47%, 76% 52%, 88% 48%, 100% 51%, 100% 100%, 0 100%);
+  /* The crack rises above the seal's centre in the middle. The lower piece sits on the bottom flap,
+     which is drawn over the top flap, so it has to cover that flap's tip (which ends at the centre);
+     otherwise a speck of the flap shows through the wax on wide screens. */
+  clip-path: polygon(0 50%, 12% 53%, 24% 47.5%, 37% 51.5%, 50% 46%, 63% 52%, 76% 47.5%, 88% 52%, 100% 49.5%, 100% 100%, 0 100%);
 }
 .wax {
   position: absolute;
@@ -537,19 +540,39 @@ ol, ul { list-style: none; }
   transform: rotate(45deg);
   position: relative;
 }
-.program strong { display: block; color: var(--ink); font-size: 0.78rem; padding-top: 5px; }
+.program strong { display: block; color: var(--ink); font-size: 0.78rem; letter-spacing: 0.2em; padding-top: 5px; text-wrap: balance; }
 .program span { display: block; color: var(--ink-2); font-size: 0.98rem; line-height: 1.45; margin-top: 2px; }
 
 /* dress code */
-.swatches { display: flex; gap: 10px; margin-top: 34px; }
-.swatches li { width: 74px; display: grid; justify-items: center; gap: 12px; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--ink-2); }
-.swatches i {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 0 3px var(--night-1), 0 0 0 4px var(--gold-3);
+.dress-code {
+  font: 500 clamp(1.7rem, 7.6vw, 2.2rem)/1.2 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--gold-1);
+  text-wrap: balance;
 }
+/* example outfits, each in a small arch that echoes the invitation card */
+.looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 372px);
+  margin-top: 36px;
+}
+.looks li {
+  padding: 5px;
+  border: 1px solid var(--gold-3);
+  border-radius: 50% 50% 3px 3px / 24% 24% 3px 3px;   /* a shallow arch, so shoulders are not cut off */
+}
+.looks img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 50% 50% 1px 1px / 23% 23% 1px 1px;
+  background: var(--night-2);
+}
+[hidden] { display: none !important; }
 
 /* venue */
 .plaque {
@@ -572,7 +595,9 @@ ol, ul { list-style: none; }
 .plaque .bl { left: -8px; bottom: -8px; }
 .plaque .br { right: -8px; bottom: -8px; }
 .vname { font: 500 1.75rem/1.2 var(--display); color: var(--gold-1); text-wrap: balance; }
-.vaddr { color: var(--ink-2); margin: 10px 0 30px; text-wrap: balance; }
+.vplace { color: var(--ink); margin-top: 12px; text-wrap: balance; }
+.vplace:empty { display: none; }
+.vaddr { color: var(--ink-2); margin: 4px 0 30px; text-wrap: balance; }
 
 /* rsvp */
 .replies { display: grid; gap: 14px; width: min(100%, 300px); margin-top: 32px; }
@@ -643,8 +668,6 @@ ol, ul { list-style: none; }
 .js .in [data-r] { opacity: 1; transform: none; }
 .js .program::before { transform: scaleY(0); transition: transform 1.2s var(--ease-out) 0.2s; }
 .js .in .program::before { transform: scaleY(1); }
-.js .swatches [data-r] { transform: scale(0.9); }
-.js .in .swatches [data-r] { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -653,7 +676,7 @@ ol, ul { list-style: none; }
   .flap { transition: opacity 0.3s ease; }
   .seal-piece { transition: none; }
   .opener.is-open .flap, .opener.is-open .seal-piece { transform: none; transition-delay: 0s; }
-  .js [data-o], .js [data-r], .js .swatches [data-r] {
+  .js [data-o], .js [data-r] {
     transform: none;
     filter: none;
     transition: opacity 0.4s ease;

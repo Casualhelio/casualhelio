@@ -30,20 +30,26 @@
     const dot = document.createElement("i");
     const body = document.createElement("div");
     const strong = document.createElement("strong"); strong.className = "caps"; strong.textContent = name;
-    const span = document.createElement("span"); span.textContent = note;
-    body.append(strong, span);
+    body.append(strong);
+    if (note) { const span = document.createElement("span"); span.textContent = note; body.append(span); }
     li.append(t, dot, body);
     list.append(li);
   });
 
   $("#maps").href = INVITE.mapsUrl ||
-    "https://www.google.com/maps/search/?api=1&query=" + enc(INVITE.venueName + ", " + INVITE.venueAddress);
+    "https://www.google.com/maps/search/?api=1&query=" +
+    enc([INVITE.venueName, INVITE.venuePlace, INVITE.venueAddress].filter(Boolean).join(", "));
 
   const eventName = `${INVITE.host} ${INVITE.title}`;
   const reply = answer => INVITE.rsvpUrl ||
     `mailto:${INVITE.rsvpEmail}?subject=${enc("RSVP · " + eventName)}&body=${enc(`${guest} ${answer} the ${eventName} on ${fields.date}.`)}`;
-  $("#yes").href = reply("will attend");
-  $("#no").href = reply("is unable to attend");
+  // The RSVP section only appears once there is somewhere for replies to go.
+  if (INVITE.rsvpUrl || INVITE.rsvpEmail) {
+    $("#rsvp").hidden = false;
+    $("#rsvpByLine").hidden = !INVITE.rsvpBy;
+    $("#yes").href = reply("will attend");
+    $("#no").href = reply("is unable to attend");
+  }
 
   /* ---------- ornaments: rays on the envelope flaps ---------- */
   const line = (x1, y1, x2, y2) => {
@@ -230,7 +236,7 @@
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + INVITE.host + "//Invitation//EN", "BEGIN:VEVENT",
       "UID:" + Date.now() + "@invitation", "DTSTAMP:" + stamp(new Date()),
       "DTSTART:" + stamp(start), "DTEND:" + stamp(new Date(INVITE.end)),
-      "SUMMARY:" + eventName, "LOCATION:" + (INVITE.venueName + ", " + INVITE.venueAddress).replace(/,/g, "\\,"),
+      "SUMMARY:" + eventName, "LOCATION:" + [INVITE.venueName, INVITE.venuePlace, INVITE.venueAddress].filter(Boolean).join(", ").replace(/,/g, "\\,"),
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const a = document.createElement("a");

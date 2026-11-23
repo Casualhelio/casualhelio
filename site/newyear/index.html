@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pinyon-script-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/josefin-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="invite.css?v=1">
+<link rel="stylesheet" href="invite.css?v=4">
 <noscript><style>
   /* without scripts: no envelope, everything visible, page scrolls */
   .opener, .sound { display: none; }
@@ -132,12 +132,13 @@
 
   <section class="sec" id="dress">
     <h2 class="title foil" data-r>Dress Code</h2>
-    <p class="lead" data-r data-f="dressCode"></p>
-    <ul class="swatches caps">
-      <li data-r><i style="--c: #14225a"></i>Midnight</li>
-      <li data-r><i style="--c: #0a0a0d"></i>Black</li>
-      <li data-r><i style="--c: linear-gradient(135deg, #a17a31, #fdf3cb 45%, #caa456)"></i>Gold</li>
-      <li data-r><i style="--c: #ecdfc2"></i>Ivory</li>
+    <p class="dress-code" data-r data-f="dressCode"></p>
+    <!-- example outfits: illustrative pictures generated for this page, not photographs of real people -->
+    <ul class="looks" aria-label="Example outfits">
+      <li data-r><img src="assets/dress/her-1.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Example: an emerald velvet blazer over a black satin midi dress, black heels and a gold clutch."></li>
+      <li data-r><img src="assets/dress/him-1.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Example: a navy suit with a white shirt, burgundy tie, gold pocket square and brown shoes."></li>
+      <li data-r><img src="assets/dress/her-2.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Example: a long-sleeved burgundy midi dress with a thin gold belt and gold heels."></li>
+      <li data-r><img src="assets/dress/him-2.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Example: a black velvet blazer over a black turtleneck with charcoal trousers and black loafers."></li>
     </ul>
   </section>
 
@@ -146,6 +147,7 @@
     <div class="plaque" data-r>
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <p class="vname" data-f="venueName"></p>
+      <p class="vplace" data-f="venuePlace"></p>
       <p class="vaddr" data-f="venueAddress"></p>
       <a class="btn" id="maps" target="_blank" rel="noopener">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.5-5.2 5.5-9.6a5.5 5.5 0 0 0-11 0C4.500 12.800 10 18 10 18z"/><circle cx="10" cy="8.300" r="2"/></svg>
@@ -154,9 +156,10 @@
     </div>
   </section>
 
-  <section class="sec" id="rsvp">
+  <!-- shown only when details.js has an RSVP email or form link -->
+  <section class="sec" id="rsvp" hidden>
     <h2 class="title foil" data-r>Will you join us?</h2>
-    <p class="lead" data-r>Kindly reply by <span data-f="rsvpBy"></span>.</p>
+    <p class="lead" id="rsvpByLine" data-r>Kindly reply by <span data-f="rsvpBy"></span>.</p>
     <div class="replies" data-r>
       <a class="btn solid" id="yes">I'll be there</a>
       <a class="btn" id="no">Can't make it</a>
@@ -166,7 +169,7 @@
 
 <footer class="end">
   <span class="mark crest" aria-hidden="true"></span>
-  <p class="sign foil">See you at midnight</p>
+  <p class="sign foil">See you there</p>
   <p class="caps"><span data-f="host">Nest Group</span> &middot; <span data-f="title">New Year Party</span> &middot; <span data-f="year">2027</span></p>
 </footer>
 
@@ -178,7 +181,7 @@
   </svg>
 </button>
 
-<script src="details.js?v=1"></script>
-<script src="invite.js?v=1"></script>
+<script src="details.js?v=4"></script>
+<script src="invite.js?v=3"></script>
 </body>
 </html>
