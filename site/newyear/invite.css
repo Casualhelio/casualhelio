@@ -360,6 +360,7 @@ ol, ul { list-style: none; }
   border: 1px solid var(--gold-2);
   border-radius: 200px 200px 4px 4px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* keeps a long name from stretching the column past the frame */
   justify-items: center;
 }
 .arch::before {
@@ -405,7 +406,7 @@ ol, ul { list-style: none; }
 }
 .yearline::before, .yearline::after { content: ""; flex: 1; height: 1px; background: var(--gold-3); }
 .when { display: grid; gap: 4px; }
-.when .caps { color: var(--ink); }
+.when .caps { color: var(--ink); text-wrap: balance; }
 .where { color: var(--ink-2); margin-top: 10px; }
 
 .cue {

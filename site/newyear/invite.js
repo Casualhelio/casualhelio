@@ -67,6 +67,25 @@
     }
   });
 
+  /* ---------- long names ---------- */
+  // A long name is made a little smaller so it stays on one line, instead of being cut
+  // in the middle of a word. Only if it still cannot fit does it wrap (at a space).
+  function fitName(el, smallest = 0.6) {
+    el.style.fontSize = "";
+    el.style.whiteSpace = "nowrap";
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    let size = base;
+    while (el.scrollWidth > el.clientWidth + 1 && size > base * smallest) {
+      size -= 1;
+      el.style.fontSize = size + "px";
+    }
+    if (el.scrollWidth > el.clientWidth + 1) { el.style.fontSize = ""; el.style.whiteSpace = ""; }
+  }
+  const fitNames = () => fitName($("#guest"));
+  fitNames();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+  addEventListener("resize", fitNames);
+
   /* ---------- stagger indexes ---------- */
   $$("[data-o]").forEach((el, i) => el.style.setProperty("--i", i));
   $$(".sec, .end").forEach(sec => $$("[data-r]", sec).forEach((el, i) => el.style.setProperty("--i", i)));
