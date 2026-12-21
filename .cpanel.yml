@@ -12,4 +12,8 @@ deployment:
     - /bin/mkdir -p "$DEPLOYPATH"
     - /bin/mkdir -p "$DEPLOYPATH/.well-known"
     - /bin/cp -f .well-known/security.txt "$DEPLOYPATH/.well-known/"
+    # The New Year party invitation (nest.mn/newyear/) was taken down after the
+    # party. Copying never deletes, so its folder is removed here, together with
+    # the music file that was uploaded by hand.
+    - /bin/rm -rf /home/nestmn/public_html/newyear
     - /bin/cp -RfT site "$DEPLOYPATH"
